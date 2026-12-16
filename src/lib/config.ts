@@ -1,6 +1,6 @@
 /** Одне джерело правди для контенту, цін і контактів. Використовується і в браузері, і на сервері. */
 
-export const BRAND = 'OCEANMARKET.COM.UA';
+export const BRAND = 'CUTE.OCEANMARKET.COM.UA';
 export const PRODUCT_NAME = 'Акумуляторний ліхтар-павербанк Almina 2606L';
 
 export const PHONE_DISPLAY = '+380 77 350 10 10';

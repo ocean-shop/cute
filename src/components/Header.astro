@@ -16,8 +16,9 @@ const LIGHTS: [number, number][] = [
 // Хвиля «біжить» по гірлянді: кожен наступний вогник на 0.28 с пізніше
 const lights = LIGHTS.map(([left, top], i) => ({ left, top, delay: (-13.16 + i * 0.28).toFixed(2) }));
 
-const brandMain = BRAND.replace(/^([^.]+).*$/, '$1');
-const brandTail = BRAND.replace(/^[^.]+/, '');
+// «CUTE.OCEANMARKET» + «.COM.UA» (хвіст доменної зони стилізується окремо)
+const brandMain = BRAND.replace(/\.COM\.UA$/, '');
+const brandTail = BRAND.slice(brandMain.length);
 ---
 <div class="mm-band">
   <div class="mm-garland-clip" aria-hidden="true">
@@ -31,11 +32,6 @@ const brandTail = BRAND.replace(/^[^.]+/, '');
   <header class="mm-hdr">
     <div class="mm-hdr-side mm-hdr-side--start">
       <a class="mm-brand" href="#top">
-        <svg viewBox="0 0 24 24" aria-hidden="true">
-          <circle cx="10" cy="10" r="6.6" fill="rgba(255, 236, 170, 0.35)" stroke="#B8862A" stroke-width="2.4"></circle>
-          <path d="M15 15l5.4 5.4" stroke="#B8862A" stroke-width="3.2" stroke-linecap="round"></path>
-          <path d="M7 8.2a3.6 3.6 0 0 1 2.6-2.2" fill="none" stroke="#FFF3D6" stroke-width="1.4" stroke-linecap="round"></path>
-        </svg>
         <span class="mm-hdr-text">{brandMain}<span>{brandTail}</span></span>
       </a>
     </div>
