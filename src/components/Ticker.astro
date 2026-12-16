@@ -1,0 +1,20 @@
+---
+import { Image } from 'astro:assets';
+import treeImg from '../assets/tree.webp';
+import { TICKER_TEXT } from '../lib/config';
+
+// Дві однакові групи: анімація зсуває трек на −50%, тож рядок безшовний
+const groups = [0, 1];
+---
+<div class="mm-ticker" role="marquee" aria-label={TICKER_TEXT}>
+  <div class="mm-ticker-track" aria-hidden="true">
+    {groups.map(() => (
+      <span class="mm-ticker-group">
+        {TICKER_TEXT}
+        <Image src={treeImg} alt="" height={26} densities={[1, 2]} />
+        {TICKER_TEXT}
+        <Image src={treeImg} alt="" height={26} densities={[1, 2]} />
+      </span>
+    ))}
+  </div>
+</div>

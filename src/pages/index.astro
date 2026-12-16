@@ -1,0 +1,94 @@
+---
+import { Picture } from 'astro:assets';
+import Base from '../layouts/Base.astro';
+import Ticker from '../components/Ticker.astro';
+import Header from '../components/Header.astro';
+import Characteristics from '../components/Characteristics.astro';
+import Footer from '../components/Footer.astro';
+import Gallery from '../components/islands/Gallery';
+import PriceOrder from '../components/islands/PriceOrder';
+import Effects from '../components/islands/Effects';
+
+import g01 from '../assets/gallery/01-black-box.jpg';
+import g02 from '../assets/gallery/02-uses.jpg';
+import g03 from '../assets/gallery/03-blue-garage.jpg';
+import g04 from '../assets/gallery/04-black-angle.jpg';
+import g05 from '../assets/gallery/05-black-angle-2.jpg';
+import g06 from '../assets/gallery/06-back.jpg';
+import g07 from '../assets/gallery/07-ports.jpg';
+import g08 from '../assets/gallery/08-battery.jpg';
+import g09 from '../assets/gallery/09-white.jpg';
+import g10 from '../assets/gallery/10-white-box.jpg';
+import g11 from '../assets/gallery/11-red.jpg';
+import g12 from '../assets/gallery/12-red-back.jpg';
+import g13 from '../assets/gallery/13-blue-phone.jpg';
+import g14 from '../assets/gallery/14-blue-camping.jpg';
+import g15 from '../assets/gallery/15-blue-box.jpg';
+import g16 from '../assets/gallery/16-blue-side.jpg';
+import g17 from '../assets/gallery/17-specs.jpg';
+
+export const prerender = true;
+
+// Порядок важливий: вибір кольору перемотує на слайд за індексом (див. COLORS у lib/config.ts)
+const SLIDES = [
+  { src: g01, alt: 'Акумуляторний ліхтар-павербанк з коробкою' },
+  { src: g02, alt: 'Ліхтар для вишивання, приготування їжі, роботи й навчання' },
+  { src: g03, alt: 'Синій ліхтар світить у автомайстерні' },
+  { src: g04, alt: 'Чорний ліхтар, вид під кутом' },
+  { src: g05, alt: 'Чорний ліхтар, інший ракурс' },
+  { src: g06, alt: 'Вид ззаду з отворами для кріплення на стіну' },
+  { src: g07, alt: 'USB-вихід 5 В і вхід DC 9 В' },
+  { src: g08, alt: 'Вбудований акумулятор 6 В і кабель живлення' },
+  { src: g09, alt: 'Білий колір' },
+  { src: g10, alt: 'Білий колір у коробці' },
+  { src: g11, alt: 'Червоний колір' },
+  { src: g12, alt: 'Червоний колір, вид ззаду' },
+  { src: g13, alt: 'Синій колір, заряджає телефон' },
+  { src: g14, alt: 'Синій ліхтар у поході біля намету' },
+  { src: g15, alt: 'Синій колір у коробці' },
+  { src: g16, alt: 'Синій колір, вид збоку' },
+  { src: g17, alt: 'Характеристики на коробці' }
+];
+
+const SIZES = '(max-width: 1264px) calc(100vw - 40px), 1200px';
+---
+<Base
+  title="Акумуляторний ліхтар-павербанк Almina — OCEANMARKET.COM.UA"
+  description="LED-ліхтар Almina 2606L з павербанком: 24 світлодіоди, до 80 годин без мережі, заряджає телефон. Ціна 850 грн, від 2 шт — 750 грн. Замовляйте — ми вам зателефонуємо."
+>
+  <div id="mm-root" class="mm-root">
+    <Effects client:idle />
+    <Ticker />
+    <Header />
+
+    <section id="top" class="mm-main">
+      <div class="mm-intro">
+        <h1 class="mm-title">АКУМУЛЯТОРНИЙ<br />ЛІХТАР-ПАВЕРБАНК</h1>
+        <p class="mm-subtitle">Подаруй світло тим, кого любиш.</p>
+      </div>
+      <div class="mm-col">
+        <Gallery client:load count={SLIDES.length}>
+          {SLIDES.map((s, i) => (
+            <Picture
+              src={s.src}
+              alt={s.alt}
+              formats={['avif', 'webp']}
+              widths={[480, 800, 1200]}
+              sizes={SIZES}
+              loading={i === 0 ? 'eager' : 'lazy'}
+              fetchpriority={i === 0 ? 'high' : 'auto'}
+              decoding="async"
+              pictureAttributes={{ class: 'mm-slide' }}
+            />
+          ))}
+        </Gallery>
+
+        <Characteristics />
+
+        <PriceOrder client:load />
+      </div>
+    </section>
+
+    <Footer />
+  </div>
+</Base>

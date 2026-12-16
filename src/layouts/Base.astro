@@ -1,0 +1,64 @@
+---
+import { getImage } from 'astro:assets';
+import '@fontsource-variable/lora/index.css';
+import '@fontsource-variable/lora/wght-italic.css';
+import '@fontsource-variable/manrope/index.css';
+import '../styles/animations.css';
+import '../styles/global.css';
+import treeImg from '../assets/tree.webp';
+import ogSrc from '../assets/gallery/01-black-box.jpg';
+
+interface Props {
+  title: string;
+  description: string;
+}
+const { title, description } = Astro.props;
+
+const pixelId = (import.meta.env.PUBLIC_META_PIXEL_ID ?? '').trim();
+const favicon = await getImage({ src: treeImg, width: 64, height: 64, format: 'png', fit: 'contain' });
+const touchIcon = await getImage({ src: treeImg, width: 180, height: 180, format: 'png', fit: 'contain', background: '#FFF6EC' });
+const og = await getImage({ src: ogSrc, width: 1080, format: 'jpg' });
+const ogUrl = new URL(og.src, Astro.site).href;
+const canonical = new URL(Astro.url.pathname, Astro.site).href;
+---
+<!doctype html>
+<html lang="uk">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>{title}</title>
+    <meta name="description" content={description} />
+    <meta name="theme-color" content="#3A2418" />
+    <link rel="canonical" href={canonical} />
+    <link rel="icon" type="image/png" href={favicon.src} />
+    <link rel="apple-touch-icon" href={touchIcon.src} />
+
+    <meta property="og:type" content="product" />
+    <meta property="og:locale" content="uk_UA" />
+    <meta property="og:title" content={title} />
+    <meta property="og:description" content={description} />
+    <meta property="og:url" content={canonical} />
+    <meta property="og:image" content={ogUrl} />
+    <meta name="twitter:card" content="summary_large_image" />
+
+    {pixelId && (
+      <script is:inline define:vars={{ pixelId }}>
+        !function(f,b,e,v,n,t,s){if(f.fbq)return;n=f.fbq=function(){n.callMethod?
+        n.callMethod.apply(n,arguments):n.queue.push(arguments)};if(!f._fbq)f._fbq=n;
+        n.push=n;n.loaded=!0;n.version='2.0';n.queue=[];t=b.createElement(e);t.async=!0;
+        t.src=v;s=b.getElementsByTagName(e)[0];s.parentNode.insertBefore(t,s)}(window,
+        document,'script','https://connect.facebook.net/en_US/fbevents.js');
+        fbq('init', pixelId);
+        fbq('track', 'PageView');
+      </script>
+    )}
+  </head>
+  <body>
+    {pixelId && (
+      <noscript>
+        <img height="1" width="1" style="display:none" alt="" src={`https://www.facebook.com/tr?id=${encodeURIComponent(pixelId)}&ev=PageView&noscript=1`} />
+      </noscript>
+    )}
+    <slot />
+  </body>
+</html>

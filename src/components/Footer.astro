@@ -1,0 +1,35 @@
+---
+import { Image } from 'astro:assets';
+import viber from '../assets/social/viber.png';
+import telegram from '../assets/social/telegram.png';
+import whatsapp from '../assets/social/whatsapp.png';
+import instagram from '../assets/social/instagram.png';
+import facebook from '../assets/social/facebook.png';
+import { BRAND, PHONE_DISPLAY, PHONE_E164 } from '../lib/config';
+
+const tgUser = (import.meta.env.PUBLIC_TELEGRAM_USERNAME ?? '').trim().replace(/^@/, '');
+const telegramHref = tgUser ? `https://t.me/${encodeURIComponent(tgUser)}` : `https://t.me/${PHONE_E164}`;
+const digits = PHONE_E164.replace('+', '');
+
+const LINKS = [
+  { href: `viber://chat?number=%2B${digits}`, label: 'Написати у Viber', icon: viber, external: false },
+  { href: telegramHref, label: 'Написати в Telegram', icon: telegram, external: true },
+  { href: `https://wa.me/${digits}`, label: 'Написати у WhatsApp', icon: whatsapp, external: true },
+  // Заглушки — замінити на реальні сторінки
+  { href: 'https://www.instagram.com/', label: 'Наш Instagram', icon: instagram, external: true },
+  { href: 'https://www.facebook.com/', label: 'Наш Facebook', icon: facebook, external: true }
+];
+---
+<footer class="mm-footer">
+  <div class="mm-foot">
+    <span class="mm-foot-copy">© {new Date().getFullYear()} {BRAND}</span>
+    <span class="mm-foot-icons">
+      {LINKS.map((l) => (
+        <a href={l.href} aria-label={l.label} title={l.label} {...(l.external ? { target: '_blank', rel: 'noopener' } : {})}>
+          <Image src={l.icon} alt="" width={28} height={28} densities={[1, 2]} />
+        </a>
+      ))}
+    </span>
+    <a class="mm-foot-phone" href={`tel:${PHONE_E164}`}>{PHONE_DISPLAY}</a>
+  </div>
+</footer>

@@ -1,0 +1,25 @@
+---
+import { Image } from 'astro:assets';
+import bullet from '../assets/bullet.png';
+
+const ITEMS = [
+  'LED лампа Almina 2606L з повербанком 30000 mAh Білий.',
+  '24 яскраві світлодіоди, 2 режими світла.',
+  'До 80 годин без мережі (на повну яскравість — до 25 годин).',
+  'Заряджає телефон через USB — працює як павербанк.',
+  'Заряджається від розетки 220 В, є вхід для сонячної панелі.',
+  'Зручна ручка й отвори для кріплення на стіну.',
+  'Розміри: 19,3 × 9,5 × 8,3 см.'
+];
+---
+<div id="benefits" class="mm-benefits">
+  <h2>Характеристики</h2>
+  <ul>
+    {ITEMS.map((text) => (
+      <li>
+        <Image src={bullet} alt="" width={24} height={24} densities={[1, 2]} aria-hidden="true" />
+        {text}
+      </li>
+    ))}
+  </ul>
+</div>
