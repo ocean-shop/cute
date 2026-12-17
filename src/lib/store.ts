@@ -1,5 +1,6 @@
 import { atom } from 'nanostores';
-import { PRICE, GIFT_DISCOUNT, type ColorKey } from './config';
+import type { ColorKey } from './config';
+import { calcPricing } from './pricing';
 
 /* ---------- Спільний стан між островами ---------- */
 
@@ -101,9 +102,8 @@ export function shakeLowerTree(treeEl: HTMLElement | null): boolean {
 
   clearTimeout(giftTimer);
   giftTimer = setTimeout(() => {
-    const single = $qty.get() < 2;
-    const from = single ? PRICE : 0;
-    const to = from > GIFT_DISCOUNT ? from - GIFT_DISCOUNT : from;
+    const from = calcPricing($qty.get(), false).total;
+    const to = calcPricing($qty.get(), true).total;
     let n = from;
     $gift.set(true);
     $countN.set(n);

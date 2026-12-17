@@ -3,7 +3,7 @@ import { useStore } from '@nanostores/preact';
 import treeImg from '../../assets/tree.webp';
 import snow1 from '../../assets/snow-1.png';
 import snow2 from '../../assets/snow-2.png';
-import { BULK_PRICE, MAX_QTY, MIN_QTY, OLD_PRICE, PHONE_DISPLAY, PHONE_E164 } from '../../lib/config';
+import { BULK_PRICE, MAX_QTY, MIN_QTY, PHONE_DISPLAY, PHONE_E164 } from '../../lib/config';
 import { BURST_FLAKES } from '../../lib/flakes';
 import { normalizeUaPhone } from '../../lib/phone';
 import { calcPricing, uah } from '../../lib/pricing';
@@ -38,6 +38,7 @@ export default function PriceOrder() {
 
   const formRef = useRef<HTMLFormElement>(null);
   const lowerTreeRef = useRef<HTMLButtonElement>(null);
+  const priceRowRef = useRef<HTMLDivElement>(null);
   const okRef = useRef<HTMLButtonElement>(null);
   const timers = useRef<{ shake?: ReturnType<typeof setTimeout>; snow?: ReturnType<typeof setTimeout> }>({});
 
@@ -54,8 +55,9 @@ export default function PriceOrder() {
   }, [orderDone]);
 
   const p = calcPricing(qty, gift);
-  const priceText = countN ? uah(countN) : uah(p.displayPrice);
-  const priceSize = qty >= 2 ? 'clamp(40px, 10vw, 56px)' : gift ? 'clamp(44px, 12vw, 70px)' : 'clamp(48px, 14vw, 84px)';
+  const priceText = countN ? uah(countN) : uah(p.total);
+  const priceSize =
+    String(p.subtotal).length >= 4 ? 'clamp(36px, 9.5vw, 56px)' : gift ? 'clamp(44px, 12vw, 70px)' : 'clamp(48px, 14vw, 84px)';
   const priceAnim = flash.on ? `${flash.k % 2 ? 'mm-flash-b' : 'mm-flash-a'} 1.3s ease-in-out` : 'none';
   const formTreeAnim = formShake
     ? `${formK % 2 ? 'mm-shake-a' : 'mm-shake-b'} 0.7s ease-in-out`
@@ -71,6 +73,7 @@ export default function PriceOrder() {
     clearTimeout(timers.current.snow);
     timers.current.snow = setTimeout(() => setFormSnowOn(false), 3300);
     shakeLowerTree(lowerTreeRef.current);
+    priceRowRef.current?.scrollIntoView({ behavior: 'smooth', block: 'center' });
   };
 
   /* ---------- Телефон ---------- */
@@ -161,8 +164,8 @@ export default function PriceOrder() {
   return (
     <>
       {/* ---------- Ціна ---------- */}
-      <div class="mm-price-row">
-        <s class="mm-old-price">{uah(OLD_PRICE)}</s>
+      <div ref={priceRowRef} class="mm-price-row">
+        <s class="mm-old-price">{uah(p.oldTotal)}</s>
         <span class="mm-pricewrap">
           <span id="mm-price-num" class="mm-price" style={{ fontSize: priceSize, animation: priceAnim }}>
             {priceText}
@@ -188,9 +191,6 @@ export default function PriceOrder() {
           </div>
         </div>
         <span class="mm-bulk-note">Від 2 шт — {uah(BULK_PRICE)}</span>
-        <span class="mm-total">
-          Вартість замовлення: <b>{uah(p.total)}</b>
-        </span>
       </div>
 
       {/* ---------- Нижня ялинка ---------- */}
